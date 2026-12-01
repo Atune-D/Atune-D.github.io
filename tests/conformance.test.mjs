@@ -118,11 +118,15 @@ test("light only: no dark-mode branch, and the page says so", () => {
   }
 });
 
-test("no gradients, background images or textures", () => {
+test("one gradient, kept as a token; no background images or textures", () => {
+  // The page wash is the only gradient, and it lives in tokens.css.
   assert.deepEqual(
-    offenders(cssFiles, /[\w-]*gradient\(|background-image\s*:|url\(/gi),
+    offenders(cssFiles.filter((f) => !isTokens(f)), /[\w-]*gradient\(/gi),
     [],
   );
+  const inTokens = offenders(cssFiles.filter(isTokens), /[\w-]*gradient\(/gi);
+  assert.ok(inTokens.length <= 1, `more than one gradient token: ${inTokens}`);
+  assert.deepEqual(offenders(cssFiles, /background-image\s*:|url\(/gi), []);
 });
 
 test("solid hairlines are the only separator style", () => {

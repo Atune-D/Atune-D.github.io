@@ -17,7 +17,11 @@
   --color-rule: #e5e7eb; /* hairlines only, never text */
   --color-accent: #1d4ed8; /* links and focus rings, 6.7:1 on the page */
   --color-on-ink: #ffffff;
-  --color-surface: #f3f4f6; /* tech chips and the tools panel, never text */
+  --color-surface: #f3f4f6; /* neutral fills, never text */
+  --color-highlight: #fde68a; /* marker behind part of a heading; ink text on it is 13:1 */
+  --color-nav: #fbf8ef; /* the bar that stays at the top */
+  /* The one gradient: a warm-to-cool wash down the whole page (decided 2026-12-01). */
+  --page-wash: linear-gradient(180deg, #fbf7e8 0, #ffffff 26rem, #f1f4fc 62%, #f8f0d8 100%);
 
   /* Shape */
   --radius-control: 8px;
@@ -31,6 +35,10 @@
   /* Type */
   --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue",
     Arial, sans-serif;
+  --text-mega: clamp(3.75rem, 1rem + 13vw, 10rem); /* the name */
+  --leading-mega: 0.95;
+  --tracking-mega: -0.045em;
+  --weight-black: 800;
   --text-display: clamp(2.5rem, 1.9rem + 3vw, 3.5rem);
   --text-lede: clamp(1.125rem, 1.05rem + 0.4vw, 1.25rem);
   --text-body: 1.0625rem;
@@ -49,6 +57,11 @@
 
   /* Layout */
   --page-gutter: 1.5rem;
+  --nav-height: 3.5rem;
+  --nav-gap: 1.75rem;
+  --dot-size: 0.5rem;
+  --stroke-underline: 3px;
+  --tools-accent-width: 3px;
   --page-max: 72rem; /* about + experience columns, three project cards */
   --aside-column: 22rem; /* the about column beside experience */
   --split-gap: 4rem;

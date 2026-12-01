@@ -20,26 +20,68 @@
     <link rel="stylesheet" href="styles/site.css" />
   </head>
   <body>
-    <div class="page">
-      <header class="intro">
-        <h1>Zheyuan Ou</h1>
-        <p class="lede">
-          Software developer. I build full-stack TypeScript systems and run
-          them in production: bookkeeping software used across 13 retail
-          stores, and a paid listen-later service on Cloudflare Workers.
-        </p>
-        <ul class="facts">
-          <li>Vancouver, BC</li>
-          <li>
-            Looking for a full-time software role from May 2027, or an
-            internship before then
-          </li>
+    <div class="nav-bar">
+      <nav class="nav page" aria-label="Sections">
+        <a class="nav-home" href="#top">Zheyuan Ou</a>
+        <ul>
+          <li><a href="#about">About</a></li>
+          <li><a href="#experience">Work</a></li>
+          <li><a href="#projects">Projects</a></li>
+          <li><a href="#contact">Contact</a></li>
         </ul>
-        <p class="actions">
-          <a class="button" href="https://github.com/Atune-D">
-            GitHub <span aria-hidden="true">↗</span>
-          </a>
-        </p>
+      </nav>
+    </div>
+
+    <div class="page" id="top">
+      <header class="hero">
+        <div class="hero-meta">
+          <p class="hero-role">Software developer &amp; CS student</p>
+          <p>Vancouver, BC</p>
+        </div>
+        <h1 class="hero-name">
+          Zheyuan Ou<span class="hero-stop" aria-hidden="true"></span>
+        </h1>
+        <svg
+          class="hero-underline"
+          viewBox="0 0 600 14"
+          preserveAspectRatio="none"
+          aria-hidden="true"
+        >
+          <path
+            d="M3 9 C 150 2, 420 2, 597 7"
+            fill="none"
+            stroke="currentColor"
+            stroke-linecap="round"
+            vector-effect="non-scaling-stroke"
+          />
+        </svg>
+
+        <div class="hero-intro">
+          <div>
+            <p class="hero-hello">Hi, I'm Zheyuan!</p>
+            <p class="lede">
+              I build full-stack TypeScript systems and run them in
+              production.
+            </p>
+            <p class="lede">
+              Previously at <span class="tag tag-accent">TiendaOps</span> &amp;
+              <span class="tag tag-ink">Next Element</span>.
+            </p>
+            <p class="hero-status">
+              Looking for a full-time software role from May 2027, or an
+              internship before then
+            </p>
+          </div>
+          <div class="hero-actions">
+            <a class="button" href="#projects">
+              Explore my work <span aria-hidden="true">↘</span>
+            </a>
+            <a class="hero-link" href="https://github.com/Atune-D">
+              <span class="hero-link-label">Say hello</span>
+              <span>github.com/Atune-D <span aria-hidden="true">↗</span></span>
+            </a>
+          </div>
+        </div>
       </header>
 
       <main>
@@ -47,7 +89,8 @@
           <section aria-labelledby="about">
             <p class="eyebrow">About</p>
             <h2 class="section-title" id="about">
-              I like software that people rely on.
+              I like software that
+              <span class="mark">people rely on.</span>
             </h2>
             <p class="about-text">
               Most of my work is backend and data: making writes safe to
@@ -83,7 +126,14 @@
 
           <section aria-labelledby="experience">
             <p class="eyebrow">Experience</p>
-            <h2 class="section-title" id="experience">Where I've worked.</h2>
+            <div class="section-head">
+              <h2 class="section-title" id="experience">
+                Where I've been building.
+              </h2>
+              <p class="section-note">
+                Three roles, from retail bookkeeping to email search.
+              </p>
+            </div>
             <div class="experience-list">
               <article class="entry">
                 <div class="entry-head">
@@ -92,6 +142,7 @@
                 </div>
                 <p class="entry-meta">Software Engineer Intern · Playa del Carmen, Mexico (Remote)</p>
                 <p class="entry-summary">Sole developer of bookkeeping software that cut weekly bookkeeping time by about 30% across 13 retail stores.</p>
+                <p class="tech-label">Tech</p>
                 <ul class="chips">
                   <li>TypeScript</li>
                   <li>Cloudflare Workers</li>
@@ -116,6 +167,7 @@
                 </div>
                 <p class="entry-meta">Software Engineer Intern · Vancouver, BC</p>
                 <p class="entry-summary">Built semantic search over email threads, with the data pipelines and background jobs behind it.</p>
+                <p class="tech-label">Tech</p>
                 <ul class="chips">
                   <li>Python</li>
                   <li>TypeScript</li>
@@ -143,6 +195,7 @@
                 </div>
                 <p class="entry-meta">Undergraduate Research Assistant · Burnaby, BC</p>
                 <p class="entry-summary">Tested whether metal-coated optical fibres in laser-drilled holes could make wood touch-sensitive.</p>
+                <p class="tech-label">Tech</p>
                 <ul class="chips">
                   <li>Laser cutting</li>
                   <li>Microscopy</li>
@@ -164,7 +217,8 @@
           <div class="projects-head">
             <p class="eyebrow">Projects</p>
             <h2 class="section-title" id="projects">
-              Things I've built and shipped.
+              Things I've built
+              <span class="mark">and shipped.</span>
             </h2>
             <p class="about-text">
               All three are live. Each screenshot is the real site.
@@ -191,6 +245,7 @@
               <p class="card-kind">Article-to-audio service</p>
               <p class="card-highlight">Paid plan live in 3 weeks</p>
               <p class="card-text">A listen-later service that turns web articles into audio. An 8,000-character article is ready in 10–20 seconds for about $0.005.</p>
+              <p class="tech-label">Tech</p>
               <ul class="chips">
                 <li>TypeScript</li>
                 <li>Bun</li>
@@ -231,6 +286,7 @@
               <p class="card-kind">Shift reconciliation for retail stores</p>
               <p class="card-highlight">About 30% less bookkeeping time across 13 stores</p>
               <p class="card-text">Replaces Excel-based shift closing, cash reconciliation, and payroll deductions for a retail chain in Mexico, reading sales straight from the stores' point-of-sale databases.</p>
+              <p class="tech-label">Tech</p>
               <ul class="chips">
                 <li>TypeScript</li>
                 <li>Cloudflare Workers</li>
@@ -262,6 +318,7 @@
               <p class="card-kind">Voice workout tracking</p>
               <p class="card-highlight">Say your sets instead of typing them</p>
               <p class="card-text">Logs workouts by voice. I designed the frontend and built the iOS app in Swift, from Figma prototype to production.</p>
+              <p class="tech-label">Tech</p>
               <ul class="chips">
                 <li>Swift</li>
                 <li>React</li>
@@ -284,9 +341,25 @@
         </section>
       </main>
 
+      <section class="band contact" id="contact" aria-labelledby="contact-title">
+        <h2 class="section-title contact-title" id="contact-title">
+          Have a role
+          <span class="mark">in mind?</span>
+        </h2>
+        <p class="about-text">
+          A role, a project, or a question about something I built. GitHub is
+          the best place to reach me.
+        </p>
+        <p class="contact-link">
+          <a href="https://github.com/Atune-D">
+            github.com/Atune-D <span aria-hidden="true">↗</span>
+          </a>
+        </p>
+      </section>
+
       <footer class="site-footer">
         <p>© 2026 Zheyuan Ou</p>
-        <p><a href="https://github.com/Atune-D">github.com/Atune-D</a></p>
+        <p>Built in Vancouver.</p>
       </footer>
     </div>
   </body>
