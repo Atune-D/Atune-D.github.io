@@ -1,4 +1,4 @@
-/* Single-column, type-led page. All values come from tokens.css. */
+/* About beside experience, then a grid of project cards. All values come from tokens.css. */
 
 *,
 *::before,
@@ -57,34 +57,15 @@ a:hover {
 /* ---------- Page frame ---------- */
 
 .page {
-  max-width: calc(
-    var(--label-column) + var(--column-gap) + var(--measure) +
-      2 * var(--page-gutter)
-  );
+  max-width: calc(var(--page-max) + 2 * var(--page-gutter));
   margin-inline: auto;
   padding-inline: var(--page-gutter);
-}
-
-/* A hanging label column on the left, the reading column on the right. */
-.row {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-}
-
-@media (min-width: 52rem) {
-  .row {
-    grid-template-columns: var(--label-column) minmax(0, var(--measure));
-    column-gap: var(--column-gap);
-  }
-
-  .row > .row-body {
-    grid-column: 2;
-  }
 }
 
 /* ---------- Intro ---------- */
 
 .intro {
+  max-width: var(--measure);
   padding-top: var(--space-hero-top);
 }
 
@@ -133,119 +114,96 @@ a:hover {
 
 /* ---------- Sections ---------- */
 
-.section {
+.band {
   margin-top: var(--space-section);
-  padding-top: var(--space-section-inner);
+  padding-top: var(--space-section);
   border-top: var(--rule-width) solid var(--color-rule);
 }
 
-.section > h2 {
-  font-size: var(--text-small);
+.eyebrow {
+  font-size: var(--text-chip);
   line-height: var(--leading-body);
   font-weight: var(--weight-semibold);
-  margin-bottom: var(--space-section-inner);
+  letter-spacing: var(--tracking-eyebrow);
+  text-transform: uppercase;
+  color: var(--color-accent);
 }
 
-@media (min-width: 52rem) {
-  .section > h2 {
-    margin-bottom: 0;
-    /* Sit on the first text baseline of the reading column. */
-    padding-top: calc(
-      (var(--text-body) - var(--text-small)) * var(--leading-body) / 2
-    );
-  }
+.section-title {
+  font-size: var(--text-heading);
+  line-height: var(--leading-heading);
+  letter-spacing: var(--tracking-display);
+  font-weight: var(--weight-bold);
+  text-wrap: balance;
 }
 
-/* ---------- Websites gallery ---------- */
-
-/* The gallery spans both columns: the label sits on its own row above it. */
-.work > h2 {
-  margin-bottom: var(--space-section-inner);
-}
-
-.work-grid {
-  grid-column: 1 / -1;
+/* About sits beside experience on wide screens and above it on narrow ones. */
+.split {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  gap: var(--space-entry) var(--column-gap);
-  margin: 0;
-  padding: 0;
-  list-style: none;
+  row-gap: var(--space-section);
 }
 
-@media (min-width: 40rem) {
-  .work-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  /* Three sites: the first runs full width, the other two share a row. */
-  .work-item:first-child {
-    grid-column: 1 / -1;
+@media (min-width: 60rem) {
+  .split {
+    grid-template-columns: var(--aside-column) minmax(0, 1fr);
+    column-gap: var(--split-gap);
   }
 }
 
-.work-link {
-  display: block;
-  color: inherit;
-  font-weight: var(--weight-regular);
-  text-decoration-line: none;
+/* ---------- About ---------- */
+
+.about-text {
+  margin-top: var(--space-block);
+  color: var(--color-text-secondary);
 }
 
-.work-link img {
-  display: block;
-  width: 100%;
-  height: auto;
-  border: var(--rule-width) solid var(--color-rule);
-  border-radius: var(--radius-media);
+.about-block {
+  margin-top: var(--space-entry);
 }
 
-/* Name and URL share the first line at any width; the description runs below. */
-.work-caption {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  align-items: baseline;
-  column-gap: var(--column-gap);
-  margin-top: var(--space-tight);
-}
-
-.work-text {
-  display: contents;
-}
-
-.work-name {
-  grid-column: 1;
-  grid-row: 1;
+.about-block h3 {
+  font-size: var(--text-small);
   font-weight: var(--weight-semibold);
 }
 
-.work-desc {
-  grid-column: 1 / -1;
-  grid-row: 2;
+.about-block > p,
+.about-block > ul {
+  margin-top: var(--space-list-item);
   font-size: var(--text-small);
   color: var(--color-text-secondary);
 }
 
-.work-url {
-  grid-column: 2;
-  grid-row: 1;
-  font-size: var(--text-small);
+.about-block > ul {
+  padding: 0;
+  list-style: none;
+}
+
+.about-block strong {
+  display: block;
+  color: var(--color-ink);
   font-weight: var(--weight-medium);
-  color: var(--color-accent);
-  text-decoration-line: underline;
-  text-decoration-color: transparent;
-  text-decoration-thickness: var(--rule-width);
-  text-underline-offset: 0.2em;
-  transition: text-decoration-color var(--duration-micro) ease;
 }
 
-.work-link:hover .work-url {
-  text-decoration-color: currentColor;
+.tools {
+  padding: var(--card-padding);
+  border-radius: var(--radius-control);
+  background: var(--color-surface);
 }
 
-/* ---------- Entries (jobs, projects, education) ---------- */
+.tools > p {
+  color: var(--color-ink-soft);
+}
 
-.entry + .entry {
-  margin-top: var(--space-entry);
+/* ---------- Experience ---------- */
+
+.experience-list {
+  margin-top: var(--space-block);
+}
+
+.entry {
+  padding-block: var(--space-block);
+  border-top: var(--rule-width) solid var(--color-rule);
 }
 
 .entry-head {
@@ -256,29 +214,9 @@ a:hover {
   column-gap: var(--column-gap);
 }
 
-/* The heading and its link stay inline so the link's padding cannot grow the row. */
-.entry-title h3 {
-  display: inline;
-  margin-right: var(--space-tight);
-  font-size: var(--text-body);
+.entry-head h3 {
+  font-size: var(--text-lede);
   font-weight: var(--weight-semibold);
-}
-
-.entry-title a {
-  font-size: var(--text-small);
-}
-
-/* Small text links get a taller hit area without moving lines or the focus ring. */
-.entry-title a,
-.site-footer a {
-  position: relative;
-}
-
-.entry-title a::after,
-.site-footer a::after {
-  content: "";
-  position: absolute;
-  inset: calc(-1 * var(--hit-padding)) 0;
 }
 
 .entry-dates {
@@ -293,43 +231,164 @@ a:hover {
   color: var(--color-text-secondary);
 }
 
-.entry ul {
+.entry-summary {
   margin-top: var(--space-tight);
-  padding-left: 1.1em;
 }
 
-.entry li + li {
+/* ---------- Tech chips ---------- */
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--chip-gap);
+  margin-top: var(--space-tight);
+  padding: 0;
+  list-style: none;
+}
+
+.chips li {
+  padding: var(--chip-padding-block) var(--chip-padding-inline);
+  border-radius: var(--radius-pill);
+  background: var(--color-surface);
+  color: var(--color-ink-soft);
+  font-size: var(--text-chip);
+  font-weight: var(--weight-medium);
+}
+
+/* ---------- Expandable detail (the full bullet points) ---------- */
+
+.more {
+  margin-top: var(--space-tight);
+}
+
+.more summary {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--control-height);
+  color: var(--color-accent);
+  font-size: var(--text-small);
+  font-weight: var(--weight-medium);
+  cursor: pointer;
+}
+
+.more ul {
+  padding-left: 1.1em;
+  font-size: var(--text-small);
+}
+
+.more li + li {
   margin-top: var(--space-list-item);
 }
 
-.entry li::marker {
+.more li::marker {
   color: var(--color-text-secondary);
 }
 
-/* ---------- Skills ---------- */
+/* ---------- Projects ---------- */
 
-.skills > div + div {
+.projects-head {
+  max-width: var(--measure);
+}
+
+.projects-head .about-text {
   margin-top: var(--space-tight);
 }
 
-.skills dt {
+.card-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-block);
+  margin-top: var(--space-entry);
+  padding: 0;
+  list-style: none;
+}
+
+@media (min-width: 40rem) {
+  .card-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 60rem) {
+  .card-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  padding: var(--card-padding);
+  border: var(--rule-width) solid var(--color-rule);
+  border-radius: var(--radius-card);
+}
+
+.card-shot {
+  display: block;
+}
+
+.card-shot img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: var(--rule-width) solid var(--color-rule);
+  border-radius: var(--radius-media);
+}
+
+.card h3 {
+  margin-top: var(--card-padding);
+  font-size: var(--text-lede);
+  font-weight: var(--weight-semibold);
+}
+
+.card-kind {
   font-size: var(--text-small);
   color: var(--color-text-secondary);
+}
+
+.card-highlight {
+  margin-top: var(--space-list-item);
+  font-size: var(--text-small);
+  font-weight: var(--weight-semibold);
+  color: var(--color-accent);
+}
+
+.card-text {
+  margin-top: var(--space-list-item);
+  font-size: var(--text-small);
+  color: var(--color-text-secondary);
+}
+
+/* The link row sits at the bottom so cards of different lengths line up. */
+.card-links {
+  margin-top: auto;
+  padding-top: var(--space-tight);
+  font-size: var(--text-small);
+}
+
+/* Small text links get a taller hit area without moving lines or the focus ring. */
+.card-links a,
+.site-footer a {
+  position: relative;
+}
+
+.card-links a::after,
+.site-footer a::after {
+  content: "";
+  position: absolute;
+  inset: calc(-1 * var(--hit-padding)) 0;
 }
 
 /* ---------- Footer ---------- */
 
 .site-footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  column-gap: var(--column-gap);
   margin-top: var(--space-section);
   padding-block: var(--space-section-inner) var(--space-section);
   border-top: var(--rule-width) solid var(--color-rule);
   font-size: var(--text-small);
   color: var(--color-text-secondary);
-}
-
-.site-footer .row-body {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  column-gap: var(--column-gap);
 }

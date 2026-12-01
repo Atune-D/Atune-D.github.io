@@ -21,320 +21,272 @@
   </head>
   <body>
     <div class="page">
-      <header class="intro row">
-        <div class="row-body">
-          <h1>Zheyuan Ou</h1>
-          <p class="lede">
-            Software developer. I build full-stack TypeScript systems and run
-            them in production: bookkeeping software used across 13 retail
-            stores, and a paid listen-later service on Cloudflare Workers.
-          </p>
-          <ul class="facts">
-            <li>Vancouver, BC</li>
-            <li>
-              BSc in Computing Science, Simon Fraser University, graduating
-              September 2027
-            </li>
-            <li>
-              Looking for a full-time software role from May 2027, or an
-              internship before then
-            </li>
-          </ul>
-          <p class="actions">
-            <a class="button" href="https://github.com/Atune-D">
-              GitHub <span aria-hidden="true">↗</span>
-            </a>
-          </p>
-        </div>
+      <header class="intro">
+        <h1>Zheyuan Ou</h1>
+        <p class="lede">
+          Software developer. I build full-stack TypeScript systems and run
+          them in production: bookkeeping software used across 13 retail
+          stores, and a paid listen-later service on Cloudflare Workers.
+        </p>
+        <ul class="facts">
+          <li>Vancouver, BC</li>
+          <li>
+            Looking for a full-time software role from May 2027, or an
+            internship before then
+          </li>
+        </ul>
+        <p class="actions">
+          <a class="button" href="https://github.com/Atune-D">
+            GitHub <span aria-hidden="true">↗</span>
+          </a>
+        </p>
       </header>
 
       <main>
-        <section class="section row work" aria-labelledby="websites">
-          <h2 id="websites">Websites</h2>
-          <ul class="work-grid">
-            <li class="work-item">
-              <a class="work-link" href="https://www.toaudio.app/">
+        <div class="band split">
+          <section aria-labelledby="about">
+            <p class="eyebrow">About</p>
+            <h2 class="section-title" id="about">
+              I like software that people rely on.
+            </h2>
+            <p class="about-text">
+              Most of my work is backend and data: making writes safe to
+              retry, keeping jobs from running twice, and testing the cases
+              that break in production.
+            </p>
+
+            <div class="about-block tools">
+              <h3>Core tools</h3>
+              <p>
+                TypeScript · JavaScript · Python · SQL · Swift · C · C++ ·
+                React · Node.js · Bun · Hono · Cloudflare Workers · PostgreSQL
+                · SQLite · Drizzle · Zod · Docker · Git · Figma · Claude Code
+              </p>
+            </div>
+
+            <div class="about-block">
+              <h3>Education</h3>
+              <p>
+                <strong>Simon Fraser University</strong>
+                Bachelor of Science in Computing Science · Expected Sept 2027
+              </p>
+            </div>
+
+            <div class="about-block">
+              <h3>Certifications</h3>
+              <p>
+                <strong>AWS Certified Cloud Practitioner</strong>
+                Amazon Web Services · 2025
+              </p>
+            </div>
+          </section>
+
+          <section aria-labelledby="experience">
+            <p class="eyebrow">Experience</p>
+            <h2 class="section-title" id="experience">Where I've worked.</h2>
+            <div class="experience-list">
+              <article class="entry">
+                <div class="entry-head">
+                  <h3>TiendaOps</h3>
+                  <p class="entry-dates">June 2026 – Sept 2026</p>
+                </div>
+                <p class="entry-meta">Software Engineer Intern · Playa del Carmen, Mexico (Remote)</p>
+                <p class="entry-summary">Sole developer of bookkeeping software that cut weekly bookkeeping time by about 30% across 13 retail stores.</p>
+                <ul class="chips">
+                  <li>TypeScript</li>
+                  <li>Cloudflare Workers</li>
+                  <li>SQL</li>
+                  <li>Access</li>
+                  <li>Firebird</li>
+                </ul>
+                <details class="more">
+                  <summary>Details</summary>
+                  <ul>
+                    <li>Reduced weekly bookkeeping time by about 30% across 13 retail stores as sole developer of a TypeScript system that replaced Excel-based shift closing, cash reconciliation, and payroll deductions.</li>
+                    <li>Built read-only connectors for 2 legacy point-of-sale databases (Access, Firebird), validated in 3 on-site tests on live systems with no raw sales data leaving the store.</li>
+                    <li>Designed idempotent, versioned batch writes so retries after a lost response never post duplicate financial entries.</li>
+                  </ul>
+                </details>
+              </article>
+
+              <article class="entry">
+                <div class="entry-head">
+                  <h3>Next Element</h3>
+                  <p class="entry-dates">Jan 2025 – Aug 2025</p>
+                </div>
+                <p class="entry-meta">Software Engineer Intern · Vancouver, BC</p>
+                <p class="entry-summary">Built semantic search over email threads, with the data pipelines and background jobs behind it.</p>
+                <ul class="chips">
+                  <li>Python</li>
+                  <li>TypeScript</li>
+                  <li>Masonite</li>
+                  <li>PostgreSQL</li>
+                  <li>Redis</li>
+                  <li>OpenAI API</li>
+                </ul>
+                <details class="more">
+                  <summary>Details</summary>
+                  <ul>
+                    <li>Built semantic search over email threads using OpenAI embeddings and vector indexes, surfacing relevant threads in large, noisy mailboxes.</li>
+                    <li>Built Python and TypeScript pipelines that normalize email from multiple providers into one schema, then thread and deduplicate it so each conversation appears once in search results and each message is embedded only once.</li>
+                    <li>Moved slow mailbox sync and OpenAI calls into Redis jobs with retries, keeping Masonite REST APIs responsive.</li>
+                    <li>Built a synthetic email generator and thread-validation scripts to reproduce data bugs without real customer email.</li>
+                    <li>Wrote API documentation and setup guides that let new developers run the project locally.</li>
+                  </ul>
+                </details>
+              </article>
+
+              <article class="entry">
+                <div class="entry-head">
+                  <h3>Simon Fraser University</h3>
+                  <p class="entry-dates">June 2024 – Sept 2024</p>
+                </div>
+                <p class="entry-meta">Undergraduate Research Assistant · Burnaby, BC</p>
+                <p class="entry-summary">Tested whether metal-coated optical fibres in laser-drilled holes could make wood touch-sensitive.</p>
+                <ul class="chips">
+                  <li>Laser cutting</li>
+                  <li>Microscopy</li>
+                  <li>Data analysis</li>
+                </ul>
+                <details class="more">
+                  <summary>Details</summary>
+                  <ul>
+                    <li>Tested whether metal-coated optical fibres inserted into laser-drilled holes could make wood touch-sensitive, analyzing about 250 microscope measurements across laser power, speed, and thickness.</li>
+                    <li>Traced inconsistent hole sizes to laser-tube power decay and documented the failure modes.</li>
+                  </ul>
+                </details>
+              </article>
+            </div>
+          </section>
+        </div>
+
+        <section class="band" aria-labelledby="projects">
+          <div class="projects-head">
+            <p class="eyebrow">Projects</p>
+            <h2 class="section-title" id="projects">
+              Things I've built and shipped.
+            </h2>
+            <p class="about-text">
+              All three are live. Each screenshot is the real site.
+            </p>
+          </div>
+          <ul class="card-grid">
+            <li class="card">
+              <a class="card-shot" href="https://www.toaudio.app/" tabindex="-1" aria-hidden="true">
                 <img
-                  src="images/sites/toaudio-1440.webp"
+                  src="images/sites/toaudio-800.webp"
                   srcset="
                     images/sites/toaudio-800.webp   800w,
                     images/sites/toaudio-1440.webp 1440w
                   "
-                  sizes="(min-width: 52rem) 832px, calc(100vw - 3rem)"
+                  sizes="(min-width: 60rem) 352px, (min-width: 40rem) calc(50vw - 3.5rem), calc(100vw - 5rem)"
                   width="1440"
                   height="900"
                   alt=""
+                  loading="lazy"
                   decoding="async"
                 />
-                <span class="work-caption">
-                  <span class="work-text">
-                    <span class="work-name">toaudio</span>
-                    <span class="work-desc">Article-to-audio service</span>
-                  </span>
-                  <span class="work-url"
-                    >toaudio.app <span aria-hidden="true">↗</span></span
-                  >
-                </span>
               </a>
+              <h3>toaudio</h3>
+              <p class="card-kind">Article-to-audio service</p>
+              <p class="card-highlight">Paid plan live in 3 weeks</p>
+              <p class="card-text">A listen-later service that turns web articles into audio. An 8,000-character article is ready in 10–20 seconds for about $0.005.</p>
+              <ul class="chips">
+                <li>TypeScript</li>
+                <li>Bun</li>
+                <li>Hono</li>
+                <li>Cloudflare Workers</li>
+                <li>React</li>
+                <li>Stripe</li>
+              </ul>
+              <details class="more">
+                <summary>What I built</summary>
+                <ul>
+                  <li>Kept synthesis to 10–20 seconds and about $0.005 per 8,000-character article by sending 2,000-character chunks to the speech API 4 at a time, cancelling the rest when one fails to stop paying for a failed job.</li>
+                  <li>Built a job executor with leased claims, so jobs survive container sleep without being lost or run twice.</li>
+                  <li>Wrote 149 test files on local SQLite, including deterministic race tests that two executors cannot run the same job.</li>
+                </ul>
+              </details>
+              <p class="card-links">
+                <a href="https://www.toaudio.app/">toaudio.app <span aria-hidden="true">↗</span></a>
+              </p>
             </li>
-            <li class="work-item">
-              <a class="work-link" href="https://www.tiendaops.com/">
+            <li class="card">
+              <a class="card-shot" href="https://www.tiendaops.com/" tabindex="-1" aria-hidden="true">
                 <img
                   src="images/sites/tiendaops-800.webp"
                   srcset="
                     images/sites/tiendaops-800.webp   800w,
                     images/sites/tiendaops-1440.webp 1440w
                   "
-                  sizes="(min-width: 52rem) 400px, (min-width: 40rem) calc(50vw - 2.5rem), calc(100vw - 3rem)"
+                  sizes="(min-width: 60rem) 352px, (min-width: 40rem) calc(50vw - 3.5rem), calc(100vw - 5rem)"
                   width="1440"
                   height="900"
                   alt=""
                   loading="lazy"
                   decoding="async"
                 />
-                <span class="work-caption">
-                  <span class="work-text">
-                    <span class="work-name">TiendaOps</span>
-                    <span class="work-desc"
-                      >Shift reconciliation for retail stores in Mexico</span
-                    >
-                  </span>
-                  <span class="work-url"
-                    >tiendaops.com <span aria-hidden="true">↗</span></span
-                  >
-                </span>
               </a>
+              <h3>TiendaOps</h3>
+              <p class="card-kind">Shift reconciliation for retail stores</p>
+              <p class="card-highlight">About 30% less bookkeeping time across 13 stores</p>
+              <p class="card-text">Replaces Excel-based shift closing, cash reconciliation, and payroll deductions for a retail chain in Mexico, reading sales straight from the stores' point-of-sale databases.</p>
+              <ul class="chips">
+                <li>TypeScript</li>
+                <li>Cloudflare Workers</li>
+                <li>SQL</li>
+                <li>Access</li>
+                <li>Firebird</li>
+              </ul>
+              <p class="card-links">
+                <a href="https://www.tiendaops.com/">tiendaops.com <span aria-hidden="true">↗</span></a>
+              </p>
             </li>
-            <li class="work-item">
-              <a class="work-link" href="https://www.repmates.com/">
+            <li class="card">
+              <a class="card-shot" href="https://www.repmates.com/" tabindex="-1" aria-hidden="true">
                 <img
                   src="images/sites/repmates-800.webp"
                   srcset="
                     images/sites/repmates-800.webp   800w,
                     images/sites/repmates-1440.webp 1440w
                   "
-                  sizes="(min-width: 52rem) 400px, (min-width: 40rem) calc(50vw - 2.5rem), calc(100vw - 3rem)"
+                  sizes="(min-width: 60rem) 352px, (min-width: 40rem) calc(50vw - 3.5rem), calc(100vw - 5rem)"
                   width="1440"
                   height="900"
                   alt=""
                   loading="lazy"
                   decoding="async"
                 />
-                <span class="work-caption">
-                  <span class="work-text">
-                    <span class="work-name">Repmates</span>
-                    <span class="work-desc">Voice workout tracking</span>
-                  </span>
-                  <span class="work-url"
-                    >repmates.com <span aria-hidden="true">↗</span></span
-                  >
-                </span>
               </a>
+              <h3>Repmates</h3>
+              <p class="card-kind">Voice workout tracking</p>
+              <p class="card-highlight">Say your sets instead of typing them</p>
+              <p class="card-text">Logs workouts by voice. I designed the frontend and built the iOS app in Swift, from Figma prototype to production.</p>
+              <ul class="chips">
+                <li>Swift</li>
+                <li>React</li>
+                <li>Hono</li>
+                <li>Zod</li>
+                <li>Whisper</li>
+              </ul>
+              <details class="more">
+                <summary>What I built</summary>
+                <ul>
+                  <li>Designed the frontend and built the iOS app in Swift, from Figma prototype to production.</li>
+                  <li>Integrated Whisper, asking users to re-record below 70% confidence so misheard sets are never logged.</li>
+                </ul>
+              </details>
+              <p class="card-links">
+                <a href="https://www.repmates.com/">repmates.com <span aria-hidden="true">↗</span></a>
+              </p>
             </li>
           </ul>
         </section>
-
-        <section class="section row" aria-labelledby="experience">
-          <h2 id="experience">Experience</h2>
-          <div class="row-body">
-            <article class="entry">
-              <div class="entry-head">
-                <div class="entry-title">
-                  <h3>TiendaOps</h3>
-                  <a href="https://tiendaops.com">tiendaops.com</a>
-                </div>
-                <p class="entry-dates">Sept 2026 – Present</p>
-              </div>
-              <p class="entry-meta">
-                Software Engineer Intern · Playa del Carmen, Mexico (Remote)
-              </p>
-              <ul>
-                <li>
-                  Reduced weekly bookkeeping time by about 30% across 13 retail
-                  stores as sole developer of a TypeScript system that replaced
-                  Excel-based shift closing, cash reconciliation, and payroll
-                  deductions.
-                </li>
-                <li>
-                  Built read-only connectors for 2 legacy point-of-sale
-                  databases (Access, Firebird), validated in 3 on-site tests on
-                  live systems with no raw sales data leaving the store.
-                </li>
-                <li>
-                  Designed idempotent, versioned batch writes so retries after a
-                  lost response never post duplicate financial entries.
-                </li>
-              </ul>
-            </article>
-
-            <article class="entry">
-              <div class="entry-head">
-                <div class="entry-title">
-                  <h3>Next Element</h3>
-                </div>
-                <p class="entry-dates">Jan 2025 – Aug 2025</p>
-              </div>
-              <p class="entry-meta">
-                Software Engineer Intern ·
-                Vancouver, BC
-              </p>
-              <ul>
-                <li>
-                  Built semantic search over email threads using OpenAI
-                  embeddings and vector indexes, surfacing relevant threads in
-                  large, noisy mailboxes.
-                </li>
-                <li>
-                  Built Python and TypeScript pipelines that normalize email
-                  from multiple providers into one schema, then thread and
-                  deduplicate it so each conversation appears once in search results and
-                  each message is embedded only once.
-                </li>
-                <li>
-                  Moved slow mailbox sync and OpenAI calls into Redis jobs with
-                  retries, keeping Masonite REST APIs responsive.
-                </li>
-                <li>
-                  Built a synthetic email generator and thread-validation
-                  scripts to reproduce data bugs without real customer email.
-                </li>
-                <li>
-                  Wrote API documentation and setup guides that let new
-                  developers run the project locally.
-                </li>
-              </ul>
-            </article>
-
-            <article class="entry">
-              <div class="entry-head">
-                <div class="entry-title">
-                  <h3>Simon Fraser University</h3>
-                </div>
-                <p class="entry-dates">June 2024 – Sept 2024</p>
-              </div>
-              <p class="entry-meta">
-                Undergraduate Research Assistant · Burnaby, BC
-              </p>
-              <ul>
-                <li>
-                    Tested whether metal-coated optical fibres inserted into laser-drilled holes
-                    could make wood touch-sensitive, analyzing about 250
-                    microscope measurements across laser power, speed, and
-                    thickness.
-                  </li>
-                <li>
-                  Traced inconsistent hole sizes to laser-tube power decay
-                  and documented the failure modes.
-                </li>
-              </ul>
-            </article>
-          </div>
-        </section>
-
-        <section class="section row" aria-labelledby="projects">
-          <h2 id="projects">Projects</h2>
-          <div class="row-body">
-            <article class="entry">
-              <div class="entry-head">
-                <div class="entry-title">
-                  <h3>toaudio</h3>
-                  <a href="https://toaudio.app">toaudio.app</a>
-                </div>
-              </div>
-              <p class="entry-meta">
-                TypeScript, Bun, Hono, Cloudflare Workers, React, Stripe
-              </p>
-              <ul>
-                <li>
-                  Launched a listen-later service that converts web articles to
-                  audio, with a paid plan live in 3 weeks.
-                </li>
-                <li>
-                  Kept synthesis to 10–20 seconds and about $0.005 per
-                  8,000-character article by sending 2,000-character chunks to
-                  the speech API 4 at a time, cancelling the rest when one
-                  fails to stop paying for a failed job.
-                </li>
-                <li>
-                    Built a job executor with leased claims, so jobs survive
-                    container sleep without being lost or run twice.
-                  </li>
-                <li>
-                    Wrote 149 test files on local SQLite, including
-                    deterministic race tests that two executors cannot run the same job.
-                  </li>
-              </ul>
-            </article>
-
-            <article class="entry">
-              <div class="entry-head">
-                <div class="entry-title">
-                  <h3>Repmates</h3>
-                  <a href="https://repmates.com">repmates.com</a>
-                </div>
-              </div>
-              <p class="entry-meta">Swift, React, Hono, Zod</p>
-              <ul>
-                <li>
-                    Designed the frontend and built the iOS app in Swift, from
-                    Figma prototype to production.
-                  </li>
-                <li>
-                    Integrated Whisper, asking users to re-record below 70%
-                    confidence so misheard sets are never logged.
-                  </li>
-              </ul>
-            </article>
-          </div>
-        </section>
-
-        <section class="section row" aria-labelledby="skills">
-          <h2 id="skills">Skills</h2>
-          <dl class="row-body skills">
-            <div>
-              <dt>Languages</dt>
-              <dd>TypeScript, JavaScript, Python, SQL, Swift, C, C++</dd>
-            </div>
-            <div>
-              <dt>Technologies</dt>
-              <dd>
-                React, Node.js, Bun, Hono, Cloudflare Workers, PostgreSQL,
-                SQLite, Drizzle, Zod, Docker
-              </dd>
-            </div>
-            <div>
-              <dt>Tools</dt>
-              <dd>Git, Figma, Claude Code</dd>
-            </div>
-            <div>
-              <dt>Certifications</dt>
-              <dd>AWS Certified Cloud Practitioner (2025)</dd>
-            </div>
-          </dl>
-        </section>
-
-
-        <section class="section row" aria-labelledby="education">
-          <h2 id="education">Education</h2>
-          <div class="row-body">
-            <article class="entry">
-              <div class="entry-head">
-                <div class="entry-title">
-                  <h3>Simon Fraser University</h3>
-                </div>
-                <p class="entry-dates">Expected Sept 2027</p>
-              </div>
-              <p class="entry-meta">Bachelor of Science in Computing Science</p>
-            </article>
-          </div>
-        </section>
       </main>
 
-      <footer class="site-footer row">
-        <div class="row-body">
-          <p>© 2026 Zheyuan Ou</p>
-          <p><a href="https://github.com/Atune-D">github.com/Atune-D</a></p>
-        </div>
+      <footer class="site-footer">
+        <p>© 2026 Zheyuan Ou</p>
+        <p><a href="https://github.com/Atune-D">github.com/Atune-D</a></p>
       </footer>
     </div>
   </body>
